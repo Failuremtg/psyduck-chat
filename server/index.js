@@ -11,6 +11,7 @@ app.use(express.json({ limit: "1mb" }));
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 const PORT = Number(process.env.PORT || 8787);
+const HOST = process.env.HOST || "0.0.0.0";
 
 // Cost controls (defaults tuned for "cheap like ChatGPT")
 const DEFAULT_MODEL = process.env.DEFAULT_MODEL || "gpt-4o-mini";
@@ -53,7 +54,12 @@ function cacheSet(key, value) {
 }
 
 app.get("/health", (_req, res) => {
-  res.json({ ok: true });
+  res.json({ ok: true, service: "psyduck-chat-api" });
+});
+
+// Nice for Render's root URL (avoids confusing 404)
+app.get("/", (_req, res) => {
+  res.json({ ok: true, service: "psyduck-chat-api", endpoints: ["/health", "/chat"] });
 });
 
 app.post("/chat", async (req, res) => {
@@ -127,7 +133,7 @@ app.post("/chat", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, HOST, () => {
   // eslint-disable-next-line no-console
-  console.log(`Psyduck API running on http://localhost:${PORT}`);
+  console.log(`Psyduck API running on http://${HOST}:${PORT}`);
 });
