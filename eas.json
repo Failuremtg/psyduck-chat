@@ -1,0 +1,35 @@
+{
+  "cli": {
+    "version": ">= 16.0.0"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "development",
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": "https://REPLACE_ME_WITH_YOUR_RENDER_URL",
+        "EXPO_PUBLIC_OPENAI_MODEL": "gpt-4o-mini"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview",
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": "https://REPLACE_ME_WITH_YOUR_RENDER_URL",
+        "EXPO_PUBLIC_OPENAI_MODEL": "gpt-4o-mini"
+      }
+    },
+    "production": {
+      "channel": "production",
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": "https://REPLACE_ME_WITH_YOUR_RENDER_URL",
+        "EXPO_PUBLIC_OPENAI_MODEL": "gpt-4o-mini"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
+
